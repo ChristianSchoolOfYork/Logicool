@@ -9,5 +9,4 @@ public class test {
     DcMotor FR = hardwareMap.get(DcMotor.class, "FR");
     DcMotor BL = hardwareMap.get(DcMotor.class, "BL");
     DcMotor BR = hardwareMap.get(DcMotor.class, "BR");
-    PID pid = new PID(1,0,0,)
 }
