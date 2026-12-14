@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.LogiControl;
+package org.firstinspires.ftc.teamcode;
 
 /**
  * A PID controller class, that can be used for literally anything that needs PID.
