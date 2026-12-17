@@ -10,6 +10,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -27,10 +28,12 @@ public class AprilTagReader {
         _telemetry = telemetry;
     }
 
-    public void ReadTags()
+    public List<AprilTagClusterDetection> ReadTags()
     {
         List<AprilTagDetection> currentDetections = _tagProcessor.getDetections();
         _telemetry.addData("# AprilTags Detected", currentDetections.size());
+
+        List<AprilTagClusterDetection> clusterDetections = new ArrayList<>();
 
         // Step through the list of detections and display info for each one.
         for (AprilTagDetection detection : currentDetections) {
@@ -50,14 +53,15 @@ public class AprilTagReader {
                             detection.robotPose.getOrientation().getPitch(AngleUnit.DEGREES),
                             detection.robotPose.getOrientation().getRoll(AngleUnit.DEGREES),
                             detection.robotPose.getOrientation().getYaw(AngleUnit.DEGREES)));
+                    //add "Key" information to telemetry
+                    _telemetry.addLine("\nkey:\nXYZ = X (Right), Y (Forward), Z (Up) dist.");
+                    _telemetry.addLine("PRY = Pitch, Roll & Yaw (XYZ Rotation)");
+                    clusterDetections.add(clusterDet);
                 } else {
                     _telemetry.addLine(String.format( Locale.getDefault(), "\n==== (ID) Unknown Cluster Detected"));
                 }
             }
         }   // end for() loop
-
-        // Add "key" information to telemetry
-        _telemetry.addLine("\nkey:\nXYZ = X (Right), Y (Forward), Z (Up) dist.");
-        _telemetry.addLine("PRY = Pitch, Roll & Yaw (XYZ Rotation)");
+        return clusterDetections;
     }
 }
